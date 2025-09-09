@@ -3,7 +3,8 @@
 import Connect from '@/app/components/Connect'
 import { InputBox__factory } from '@cartesi/rollups'
 import { useQuery } from '@tanstack/react-query'
-import { useEffect, useState } from 'react'
+import Link from 'next/link'
+import { useState } from 'react'
 import { hexToString, stringToHex } from 'viem'
 import { useAccount, useWaitForTransactionReceipt, useWriteContract } from 'wagmi'
 
@@ -35,23 +36,16 @@ async function getGame(game_id:string) {
 }
 
 function Play({ params }: { params: { game_id: string } }) {
-  const account = useAccount()
+  const account = useAccount();
   const { data: hash, writeContract  } = useWriteContract();
   const { isLoading: isConfirming, isSuccess: isConfirmed } = 
     useWaitForTransactionReceipt({ hash });
 
-  const { isPending, isError, data, error, refetch } = useQuery(
-    { queryKey: [`game-${params.game_id}`], queryFn: () => getGame(params.game_id) }
+  const { isPending, isError, data, error } = useQuery(
+    { queryKey: [`game-${params.game_id}`], queryFn: () => getGame(params.game_id), refetchInterval: 5000 }
   )
 
   const [move, setMove] = useState<number|null>(null);
-
-  useEffect(() => {
-    if (isConfirmed) {
-      setInterval(refetch, 15000) // refetch after 15 sec
-    }
-  }, [isConfirmed])
-
 
   function makeMoveTx() {
     if (!account.address) {
@@ -111,7 +105,9 @@ function Play({ params }: { params: { game_id: string } }) {
 
   return (
     <main className='p-4'>
-      <h1 className='text-3xl mb-8 font-bold'>Cartesi Tic-Tac-Toe</h1>
+      <Link href="/">
+        <h1 className='text-3xl mb-8 font-bold'>Cartesi Tic-Tac-Toe</h1>
+      </Link>
       {
         account.status != 'connected'?
           <Connect/>

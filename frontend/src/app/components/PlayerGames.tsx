@@ -56,7 +56,7 @@ function PlayerGames() {
 
     
     return (
-        <div className='w-fit'>
+        <div className='w-fit flex flex-col gap-2'>
           <div className='mb-4'>Retrieved using inspect</div>
           {data.map((game_id: string, index: number) => {
             const players = game_id.split("-");
