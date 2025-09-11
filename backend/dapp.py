@@ -48,10 +48,10 @@ def handle_game_create(player:str, payload:dict):
     opponent = payload.get("opponent")
     move = payload.get("move")
 
-    if not opponent:
+    if opponent is None:
         raise Exception("Error: missing 'opponent' value!")
     
-    if not move:
+    if move is None:
         raise Exception("Error: missing 'move' value!")
     
     opponent = opponent.lower()

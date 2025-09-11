@@ -60,7 +60,7 @@ function CreateGame() {
       alert("Invalid opponent address!");
       return;
     }
-    if (!move) {
+    if (move === null) {
       alert("Please, make a move!");
       return;
     }

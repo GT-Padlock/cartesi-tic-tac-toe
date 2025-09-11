@@ -4,6 +4,7 @@ import Connect from '@/app/components/Connect'
 import { InputBox__factory } from '@cartesi/rollups'
 import { useQuery } from '@tanstack/react-query'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import { hexToString, stringToHex } from 'viem'
 import { useAccount, useWaitForTransactionReceipt, useWriteContract } from 'wagmi'
@@ -46,6 +47,7 @@ function Play({ params }: { params: { game_id: string } }) {
   )
 
   const [move, setMove] = useState<number|null>(null);
+  const router = useRouter();
 
   function makeMoveTx() {
     if (!account.address) {
@@ -96,6 +98,14 @@ function Play({ params }: { params: { game_id: string } }) {
       )
   }
 
+
+  // game finished due to a player move
+  if (data === null && isConfirmed) {
+    router.push("/");
+    return (
+      <div>Game {params.game_id} finished!</div>
+    )
+  }
 
   if (!data) {
     return (
