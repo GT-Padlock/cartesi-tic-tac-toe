@@ -1,6 +1,8 @@
 # Cartesi Tic-Tac-Toe
 This is a tic-tac-toe game implemented using Cartesi Rollups to serve as a tutorial for developers that want to learn how to create a complete application (frontend and backend).
 
+We have a demo video (pt-br) of this Cartesi DApp available on Youtube: https://www.youtube.com/watch?v=gy-FLMkhEyk
+
 ## Backend
 The tic-tac-toe game logic running on Cartesi Rollups.
 
